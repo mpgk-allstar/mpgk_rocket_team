@@ -102,10 +102,19 @@ a{color:inherit}
   font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:var(--turq);
   border:1px solid var(--line);padding:4px 9px;display:none;
 }
+.links{display:contents}
 @media(max-width:900px){
-  .nav a:not(.btn):not(.soc-a){display:none}
-  .soc{padding-left:0;border-left:0;gap:14px}
-  .nav{gap:12px;margin-left:0;order:2}
+  .hdr-in{flex-wrap:wrap}
+  .nav{display:contents}
+  .links{
+    display:flex;order:5;flex:0 0 100%;gap:22px;
+    overflow-x:auto;scrollbar-width:none;white-space:nowrap;
+    margin-top:2px;padding:9px 0 1px;border-top:1px solid var(--line-soft);
+  }
+  .links::-webkit-scrollbar{display:none}
+  .links a{flex:0 0 auto;font-size:11px;letter-spacing:.12em}
+  .soc{padding-left:0;border-left:0;gap:14px;order:2}
+  .nav .btn-sm{order:3}
   .hdr-phase{display:block;margin-left:auto;order:1}
 }
 @media(max-width:520px){
@@ -115,12 +124,19 @@ a{color:inherit}
   .brand{gap:8px}
   .brand-tx b{font-size:13px}
   .brand-tx span{font-size:8px;letter-spacing:.16em}
-  .nav{gap:9px;margin-left:auto}
+  .soc{margin-left:auto}
+  .links{gap:18px}
   .soc{gap:7px;padding-left:0;border-left:0}
   .soc-a{width:31px;height:31px}
   .soc-a img{max-width:16px;max-height:16px}
   .soc-li img{max-width:15px;max-height:15px}
   .nav .btn-sm{padding:8px 11px;font-size:10px;letter-spacing:.08em}
+}
+
+@media(min-width:901px) and (max-width:1120px){
+  .nav{gap:14px}
+  .nav a{font-size:11px;letter-spacing:.06em}
+  .soc{padding-left:14px}
 }
 
 /* buttons */
@@ -218,52 +234,6 @@ h1 .glow{
 .film-wrap{display:flex;justify-content:center}
 .film-wrap .film{width:100%;max-width:330px}
 
-/* saha fotoğrafları */
-.shots{margin-top:clamp(34px,5vw,54px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,20px)}
-.shot{margin:0;border:1px solid var(--line);background:rgba(5,7,14,.6);padding:10px}
-.shot img{
-  width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover;
-  filter:saturate(.92) contrast(1.03);
-}
-@media(max-width:700px){.shots{grid-template-columns:1fr}}
-
-/* atölye galerisi */
-.gallery{
-  margin-top:clamp(30px,4vw,44px);
-  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,16px);
-  grid-auto-flow:dense;
-}
-.g{
-  margin:0;position:relative;overflow:hidden;border:1px solid var(--line-soft);
-  background:#05070E;aspect-ratio:4/5;
-}
-.g img,.g video{width:100%;height:100%;object-fit:cover;display:block}
-.g.wide{grid-column:span 2;aspect-ratio:8/5}
-.gallery.two{grid-template-columns:repeat(2,1fr);margin-top:clamp(10px,1.4vw,16px)}
-.gallery.two .g{aspect-ratio:3/2}
-.g::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  box-shadow:inset 0 0 0 1px rgba(67,171,181,0);transition:box-shadow .3s ease;
-}
-.g:hover::after{box-shadow:inset 0 0 0 1px rgba(67,171,181,.5)}
-.g-tag{
-  position:absolute;left:10px;bottom:10px;z-index:2;
-  font-family:var(--f-mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--star);background:rgba(5,7,14,.72);padding:4px 8px;
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-}
-@media(max-width:860px){
-  .gallery{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:520px){
-  .gallery.two{grid-template-columns:1fr}
-  .gallery.two .g{aspect-ratio:4/3}
-}
-@media(max-width:520px){
-  .gallery{grid-template-columns:1fr}
-  .g,.g.wide{grid-column:auto;aspect-ratio:4/3}
-}
-
 @media(max-width:860px){
   .hero{padding-top:clamp(96px,14vh,130px)}
   .hero-grid{grid-template-columns:1fr;gap:8px}
@@ -292,33 +262,10 @@ h1 .glow{
 @media(max-width:800px){.mission{grid-template-columns:1fr}}
 
 /* ---------- ekip ---------- */
-.crew{
-  list-style:none;margin:34px 0 0;padding:0;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
-  background:var(--line-soft);border:1px solid var(--line-soft);
-}
-.crew-m{background:var(--hull);padding:0 0 20px;display:flex;flex-direction:column;gap:4px;overflow:hidden}
-.crew-ph{aspect-ratio:4/5;background:#0A121C;margin-bottom:14px;overflow:hidden}
-.crew-ph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.95) contrast(1.03)}
-.crew-ph.ph{
-  display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(160deg,rgba(27,42,61,.85),rgba(5,7,14,.9));
-  border-bottom:1px solid var(--line-soft);
-}
-.crew-ph.ph span{font-family:var(--f-disp);font-weight:700;font-size:34px;letter-spacing:.08em;color:var(--dust-dim)}
-.crew-m b{font-family:var(--f-disp);font-weight:600;font-size:17px;letter-spacing:.01em;line-height:1.25;padding-inline:22px}
-.crew-m .role{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--turq);padding-inline:22px}
-.crew-m .dep{font-size:13px;color:var(--dust-dim);padding-inline:22px}
-@media(max-width:900px){.crew{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){
-  .crew{grid-template-columns:repeat(2,1fr)}
-  .crew-m{padding-bottom:16px}
-  .crew-m b{font-size:14.5px;padding-inline:13px}
-  .crew-m .role{font-size:9.5px;letter-spacing:.1em;padding-inline:13px}
-  .crew-m .dep{font-size:11.5px;padding-inline:13px}
-  .crew-ph{margin-bottom:11px}
-  .crew-ph.ph span{font-size:26px}
-}
+.dept ul.names{list-style:none;margin:0;padding:0}
+.dept ul.names li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-top:1px solid var(--line-soft);color:var(--star)}
+.dept ul.names li b{font-family:var(--f-disp);font-weight:600;font-size:16.5px}
+.dept ul.names li .role{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--turq);text-align:right}
 
 /* ---------- departments ---------- */
 .depts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);margin-top:34px}
@@ -523,6 +470,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;background:rgba(
   .rocket-art{animation:none}
   .plume{animation:none}
 }
+@media(max-width:900px){.hero{padding-top:clamp(138px,19vh,166px)}}
 </style>
 
 <canvas id="sky"></canvas>
@@ -546,11 +494,13 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;background:rgba(
       <span class="brand-tx"><b>MPGK</b><span>ROKET TAKIMI</span></span>
     </a>
     <nav class="nav">
-      <a href="#takim">Takım</a>
-      <a href="#ekip">Ekip</a>
-      <a href="#imalat">İmalat</a>
-      <a href="#departmanlar">Birimler</a>
-      <a href="#neden">Neden Biz</a>
+      <div class="links">
+        <a href="#takim">Takım</a>
+        <a href="#ekip" hidden>Ekip</a>
+        <a href="#departmanlar">Birimler</a>
+        <a href="sezon-2025-2026.html">2025–2026</a>
+        <a href="irec-2026-2027.html">IREC 2026–2027</a>
+      </div>
       <span class="soc">
         <a class="soc-a" href="https://www.instagram.com/mpgkrokettakimi" target="_blank" rel="noopener" aria-label="Instagram"><img src="ig.png" alt="Instagram" width="18" height="18"></a>
         <a class="soc-a soc-li" href="https://www.linkedin.com/company/mpgk-roket-tak%C4%B1m%C4%B1/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="li.png" alt="LinkedIn" width="18" height="18"></a>
@@ -653,85 +603,37 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;background:rgba(
         </figure>
       </div>
     </div>
-
-    <div class="shots">
-      <figure class="shot rv">
-        <img src="ekip-1.jpg" alt="2026 ekibi, atış alanındaki #ROKETSAN tabelasının önünde BALKIN ile" loading="lazy" width="1400" height="1050">
-      </figure>
-      <figure class="shot rv" style="--d:100ms">
-        <img src="ekip-2.jpg" alt="Takım üyeleri kurtarılan roket gövdesi, görev yükü ve uçuş kontrol kartıyla" loading="lazy" width="1400" height="1050">
-      </figure>
-    </div>
   </section>
 
-  <!-- EKİP -->
-  <section id="ekip" class="wrap">
+  <!-- EKİP 2026–2027 — isimler girilene kadar gizli: bu bölümdeki ve menüdeki "hidden" özniteliğini kaldır, bölüm numaralarını güncelle -->
+  <section id="ekip" class="wrap" hidden>
     <div class="rv">
       <p class="sec-label">02 — Ekip</p>
-      <h2>2026 takımı</h2>
-      <p class="lead">2026 sezonunda <strong>MPGK ALLSTAR</strong> adıyla yarıştık. TEKNOFEST 2026 raporlarında imzası bulunan takım üyelerimiz.</p>
+      <h2>2026–2027 ekibi</h2>
+      <p class="lead">2026–2027 sezonunda takımda çalışan arkadaşlarımız, birimlerine göre.</p>
     </div>
-    <ul class="crew">
-      <li class="crew-m rv"><div class="crew-ph"><img src="ekip-mirac.jpg" alt="Göktürk Miraç Önal" loading="lazy" width="640" height="800"></div><b>Göktürk Miraç Önal</b><span class="role">Takım Kaptanı</span><span class="dep">Makine Mühendisliği</span></li>
-      <li class="crew-m rv" style="--d:70ms"><div class="crew-ph"><img src="ekip-mehmet.jpg" alt="Mehmet Küçükbayraktar" loading="lazy" width="640" height="800"></div><b>Mehmet Küçükbayraktar</b><span class="role">Mekanik Tasarım Sorumlusu</span><span class="dep">Makine Mühendisliği</span></li>
-      <li class="crew-m rv" style="--d:140ms"><div class="crew-ph"><img src="ekip-emine.jpg" alt="Emine Atma" loading="lazy" width="640" height="800"></div><b>Emine Atma</b><span class="role">Aviyonik Birim Sorumlusu</span><span class="dep">Elektrik-Elektronik Mühendisliği</span></li>
-      <li class="crew-m rv"><div class="crew-ph"><img src="ekip-rabia.jpg" alt="Rabia Han" loading="lazy" width="640" height="800"></div><b>Rabia Han</b><span class="role">Aerodinamik Birim Sorumlusu</span><span class="dep">Makine Mühendisliği</span></li>
-      <li class="crew-m rv" style="--d:70ms"><div class="crew-ph"><img src="ekip-fatih.jpg" alt="Fatih Akgün" loading="lazy" width="640" height="800"></div><b>Fatih Akgün</b><span class="role">Mekanik Tasarım Sorumlusu</span><span class="dep">Uçak Mühendisliği</span></li>
-      <li class="crew-m rv" style="--d:140ms"><div class="crew-ph"><img src="ekip-cem.jpg" alt="Mustafa Cem Karadeniz" loading="lazy" width="640" height="800"></div><b>Mustafa Cem Karadeniz</b><span class="role">Uçuş Yazılım Sorumlusu</span><span class="dep">Elektrik-Elektronik Mühendisliği</span></li>
-      <li class="crew-m rv"><div class="crew-ph"><img src="ekip-sevde.jpg" alt="Sevde İrem Boyraz" loading="lazy" width="640" height="800"></div><b>Sevde İrem Boyraz</b><span class="role">Aerodinamik Sorumlusu</span><span class="dep">Uçak Mühendisliği</span></li>
-      <li class="crew-m rv" style="--d:70ms"><div class="crew-ph"><img src="ekip-mert.jpg" alt="Mert Öztürk" loading="lazy" width="640" height="800"></div><b>Mert Öztürk</b><span class="role">Aviyonik Donanım Sorumlusu</span><span class="dep">Elektrik-Elektronik Mühendisliği</span></li>
-      <li class="crew-m rv" style="--d:140ms"><div class="crew-ph ph" aria-hidden="true"><span>AA</span></div><b>Azra Aritürk</b><span class="role">Görev Yükü Aviyonik Sorumlusu</span><span class="dep">Elektrik-Elektronik Mühendisliği</span></li>
-    </ul>
-  </section>
-
-  <!-- İMALAT -->
-  <section id="imalat" class="wrap">
-    <div class="rv">
-      <p class="sec-label">03 — İmalat</p>
-      <h2>Atölyede ne yapıyoruz</h2>
-      <p class="lead">Kompozit serimden kart lehimlemeye, testlerden atış gününe kadar bir sezonun içinden kareler.</p>
-    </div>
-
-    <div class="gallery">
-      <figure class="g rv"><img src="atolye-kompozit.jpg" alt="Burun konisi kalıbına karbon fiber serimi" loading="lazy" width="1100" height="1467"><span class="g-tag">Karbon fiber serim</span></figure>
-      <figure class="g rv" style="--d:70ms"><img src="atolye-gov-1.jpg" alt="Fiberglas gövde tüpü sarım sonrası" loading="lazy" width="1100" height="1467"><span class="g-tag">Fiberglas gövde</span></figure>
-      <figure class="g rv" style="--d:140ms"><img src="atolye-boattail.jpg" alt="Kanatçık kalıbına oturtulmuş boat tail ve yanında burun konisi" loading="lazy" width="1100" height="1467"><span class="g-tag">Boat tail ve burun konisine son rötuşlar</span></figure>
-      <figure class="g rv"><img src="atolye-parcalar.jpg" alt="Tamamlanmış karbon fiber boat tail ve burun konisi yan yana" loading="lazy" width="1100" height="1467"><span class="g-tag">Boat tail ve burun konisi</span></figure>
-      <figure class="g rv" style="--d:140ms"><video src="atolye-1.mp4" poster="atolye-1-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Ayrılma testi görüntüsü"></video><span class="g-tag">Ayrılma testi</span></figure>
-
-      <figure class="g wide rv"><img src="atolye-ukb.jpg" alt="Tamamlanmış özgün uçuş kontrol bilgisayarı kartı" loading="lazy" width="1100" height="825"><span class="g-tag">Uçuş kontrol kartı</span></figure>
-      <figure class="g rv" style="--d:70ms"><img src="atolye-lehim.jpg" alt="Kart üzerindeki arızanın şema ile karşılaştırılarak aranması" loading="lazy" width="1100" height="1467"><span class="g-tag">Problemi bulma</span></figure>
-
-      <figure class="g rv"><img src="atolye-uretim.jpg" alt="Takım üyeleri gövde parçası üzerinde kompozit işçiliği yaparken" loading="lazy" width="1100" height="1467"><span class="g-tag">Gövde üretimi</span></figure>
-      <figure class="g rv" style="--d:70ms"><img src="atolye-parasut.jpg" alt="Atölye masasında paraşüt kumaşı üzerinde çalışma" loading="lazy" width="1100" height="1467"><span class="g-tag">Paraşüt hazırlığı</span></figure>
-      <figure class="g rv" style="--d:140ms"><img src="atolye-devre.jpg" alt="Breadboard ve multimetre ile devre üzerinde lehim çalışması" loading="lazy" width="1100" height="1467"><span class="g-tag">Devre çalışması</span></figure>
-
-      <figure class="g wide rv"><img src="atolye-yeristasyonu.jpg" alt="Atış alanında kurulan yer istasyonu, iki dizüstü ve anten direği" loading="lazy" width="1100" height="619"><span class="g-tag">Alandan yer istasyonumuz</span></figure>
-      <figure class="g rv" style="--d:70ms"><img src="atolye-proto.jpg" alt="Delikli plaket üzerinde kurulan ilk prototip" loading="lazy" width="1100" height="1467"><span class="g-tag">İlk prototipimiz</span></figure>
-
-      <figure class="g rv"><img src="atolye-vakum.jpg" alt="Vakum pompası ve test yazılımıyla yürütülen kart testi" loading="lazy" width="1100" height="1467"><span class="g-tag">SİT/SUT testi</span></figure>
-      <figure class="g rv" style="--d:70ms"><video src="atolye-2.mp4" poster="atolye-2-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Uçuş algoritmasının bilgisayarda test edilmesi"></video><span class="g-tag">Algoritma testi</span></figure>
-      <figure class="g rv" style="--d:140ms"><img src="atolye-kalip.jpg" alt="Üç boyutlu baskı kalıp üzerinde delik açma" loading="lazy" width="1100" height="1467"><span class="g-tag">Montaj kalıbı</span></figure>
-
-      <figure class="g wide rv"><img src="atolye-roket.jpg" alt="Boyanmış ve birleştirilmiş roket, atölyede" loading="lazy" width="1100" height="825"><span class="g-tag">Entegrasyon</span></figure>
-      <figure class="g rv" style="--d:70ms"><img src="atolye-gorevyuku.jpg" alt="Üç boyutlu baskı görev yükü gövdesi" loading="lazy" width="1100" height="1467"><span class="g-tag">Görev yükü</span></figure>
-
-      <figure class="g rv"><img src="atolye-burun.jpg" alt="Karbon fiber burun konisi kanatçık takımı üzerinde dururken, yanında bir kedi" loading="lazy" width="1100" height="1221"><span class="g-tag">Burun konisi ve minik BALKIN</span></figure>
-      <figure class="g rv" style="--d:70ms"><img src="atolye-saha.jpg" alt="Menzil testi için kart ve anten ile sahada" loading="lazy" width="1100" height="1467"><span class="g-tag">Menzil testi</span></figure>
-    </div>
-
-    <div class="gallery two">
-      <figure class="g rv"><img src="atolye-tasima.jpg" alt="Roketin sedye üzerinde rampaya taşınması" loading="lazy" width="1200" height="800"><span class="g-tag">Rampaya taşıma</span></figure>
-      <figure class="g rv" style="--d:70ms"><img src="atolye-rampa.jpg" alt="Rampaya yerleştirilmiş BALKIN ve takım üyeleri" loading="lazy" width="1200" height="800"><span class="g-tag">BALKIN ve ekibimiz</span></figure>
-      <figure class="g rv"><img src="atolye-rampa2.jpg" alt="Atış öncesi rampanın yanında takım üyeleri" loading="lazy" width="1200" height="800"><span class="g-tag">Atış öncesi</span></figure>
-      <figure class="g rv" style="--d:70ms"><img src="atolye-takip.jpg" alt="Dürbünle uçuşun takip edilmesi, arkada yagi antenler" loading="lazy" width="1200" height="800"><span class="g-tag">Uçuş takibi</span></figure>
+    <div class="depts">
+      <article class="dept rv">
+        <span class="dept-code">MEK</span>
+        <h3>Mekanik Birimi</h3>
+        <ul class="names">
+          <!-- <li><b>Ad Soyad</b><span class="role">Birim Sorumlusu</span></li> -->
+        </ul>
+      </article>
+      <article class="dept rv" style="--d:90ms">
+        <span class="dept-code">AVI</span>
+        <h3>Aviyonik Birimi</h3>
+        <ul class="names">
+          <!-- <li><b>Ad Soyad</b><span class="role">Birim Sorumlusu</span></li> -->
+        </ul>
+      </article>
     </div>
   </section>
 
   <!-- DEPARTMANLAR -->
   <section id="departmanlar" class="wrap">
     <div class="rv">
-      <p class="sec-label">04 — Birimler</p>
+      <p class="sec-label">02 — Birimler</p>
       <h2>Hangi birimde çalışabilirsin</h2>
       <p class="lead">Başvururken birden fazla birim seçebilirsin. Hangisinde çalışacağına <strong>tanışma görüşmesinde beraber karar veriyoruz</strong>; seçildiğin birimde temel eğitimle başlıyorsun.</p>
     </div>
@@ -820,7 +722,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;background:rgba(
   <!-- NEDEN -->
   <section id="neden" class="wrap">
     <div class="rv">
-      <p class="sec-label">05 — Neden MPGK</p>
+      <p class="sec-label">03 — Neden MPGK</p>
       <h2>Neden bu takım?</h2>
     </div>
     <div class="why-grid">
@@ -846,7 +748,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;background:rgba(
   <!-- SÜREÇ -->
   <section class="wrap">
     <div class="rv">
-      <p class="sec-label">06 — Süreç</p>
+      <p class="sec-label">04 — Süreç</p>
       <h2>Başvuru süreci</h2>
     </div>
     <div class="steps">
@@ -860,7 +762,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;background:rgba(
   <!-- BAŞVURU -->
   <section id="basvuru" class="wrap">
     <div class="rv">
-      <p class="sec-label">07 — Başvuru</p>
+      <p class="sec-label">05 — Başvuru</p>
       <h2>Başvuru formu</h2>
       <p class="lead">Formu doldurduktan sonra birim sorumlularımız seninle iletişime geçiyor. Yıldızlı alanlar zorunlu.</p>
     </div>
@@ -980,6 +882,8 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;background:rgba(
       </div>
       <nav class="foot-links" aria-label="Alt menü">
         <a href="#takim">Takım</a>
+        <a href="sezon-2025-2026.html">2025–2026 Sezonu</a>
+        <a href="irec-2026-2027.html">IREC 2026–2027</a>
         <a href="#departmanlar">Birimler</a>
         <a href="#neden">Neden MPGK</a>
         <a href="#basvuru">Başvuru</a>

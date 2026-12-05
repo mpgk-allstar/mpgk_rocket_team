@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tayra Roket Takımı — ESRA IREC 2027</title>
+<meta name="description" content="Tayra Roket Takımı, Eskişehir Osmangazi Üniversitesi’nin MPGK ve Günaltay roket takımlarının birleşimidir. ESRA IREC 2027’de 10.000 ft COTS kategorisinde yarışacağız.">
+<meta name="theme-color" content="#120405">
+<meta property="og:title" content="Tayra Roket Takımı — ESRA IREC 2027">
+<meta property="og:description" content="MPGK ve Günaltay roket takımlarının ortak takımı Tayra, ESRA IREC 2027’de Eskişehir’i temsil edecek.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{
+  --night:#120405;
+  --night-2:#1B0607;
+  --ink:#F4E9E7;
+  --muted:#C7ADA9;
+  --dim:#94786F;
+  --maroon:#400000;
+  --red:#E01018;
+  --red-hi:#FF4A50;
+  --line:rgba(255,232,228,.12);
+  --card:rgba(255,240,236,.045);
+  --maxw:1080px;
+  --f-cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--night)}
+body{
+  margin:0;background:var(--night);color:var(--ink);
+  font-family:var(--f-body);font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:22px}
+
+/* ---------- arka plan: logodaki kırmızı yörünge, roket izi ve gece göğü ---------- */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(80vw 60vh at 88% -6%, rgba(224,16,24,.30), transparent 62%),
+    radial-gradient(70vw 70vh at -10% 108%, rgba(120,4,10,.45), transparent 66%),
+    linear-gradient(180deg,#1A0506 0%,#120405 48%,#0B0203 100%);
+}
+.sky::after{
+  content:"";position:absolute;inset:-50%;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%,rgba(255,236,232,.75),transparent 60%),
+    radial-gradient(1px 1px at 64% 8%,rgba(255,236,232,.6),transparent 60%),
+    radial-gradient(1.4px 1.4px at 38% 42%,rgba(255,200,196,.7),transparent 60%),
+    radial-gradient(1px 1px at 82% 36%,rgba(255,236,232,.55),transparent 60%),
+    radial-gradient(1px 1px at 22% 72%,rgba(255,236,232,.6),transparent 60%),
+    radial-gradient(1.3px 1.3px at 72% 66%,rgba(255,236,232,.65),transparent 60%),
+    radial-gradient(1px 1px at 50% 88%,rgba(255,236,232,.5),transparent 60%),
+    radial-gradient(1px 1px at 92% 92%,rgba(255,236,232,.55),transparent 60%);
+  background-size:420px 420px;opacity:.55;
+}
+.orbit{position:absolute;display:block;will-change:transform;filter:drop-shadow(0 0 14px rgba(224,16,24,.55))}
+.o1{width:150vw;height:44vw;left:-38vw;top:6vh;opacity:.42;transform:rotate(-11deg)}
+.o2{width:120vw;height:30vw;right:-58vw;top:58vh;opacity:.26;transform:rotate(-17deg)}
+.o3{width:90vw;height:22vw;left:-52vw;top:86vh;opacity:.20;transform:rotate(-6deg)}
+.trail{
+  position:absolute;left:calc(50% + min(46vw,560px));top:0;bottom:0;width:2px;
+  background:repeating-linear-gradient(180deg,rgba(255,220,214,.22) 0 14px,transparent 14px 26px);
+  -webkit-mask:linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);
+          mask:linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);
+}
+@media(max-width:1180px){.trail{display:none}}
+main,footer{position:relative;z-index:1}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(18,4,5,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top::before{content:"";display:block;height:3px;background:linear-gradient(90deg,transparent,var(--red) 30%,var(--red-hi) 70%,transparent)}
+.top-in{display:flex;align-items:center;gap:28px;padding-block:10px}
+.brand img{height:30px;width:auto}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:26px}
+.top nav a{
+  font-family:var(--f-cond);font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;color:var(--muted);transition:color .2s ease;
+}
+.top nav a:hover{color:var(--ink)}
+.top nav .back{border:1.5px solid var(--red);padding:5px 12px;color:var(--ink)}
+.top nav .back:hover{background:var(--red);color:#fff}
+@media(max-width:760px){
+  .top-in{flex-wrap:wrap;row-gap:0}
+  .top nav{display:contents}
+  .top nav a:not(.back){display:none}
+  .top nav .back{margin-left:auto}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(56px,9vw,112px) 0 clamp(44px,6vw,80px);text-align:center;position:relative;overflow:hidden}
+.hero-orbit{position:absolute;left:50%;top:50%;width:min(1180px,150vw);height:auto;aspect-ratio:1400/400;transform:translate(-50%,-62%) rotate(-8deg);opacity:.5;pointer-events:none;filter:drop-shadow(0 0 22px rgba(224,16,24,.6))}
+.hero .wrap{position:relative}
+.eyebrow{font-family:var(--f-cond);font-weight:600;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--red-hi);margin:0 0 18px}
+.hero h1{margin:0 auto;max-width:640px}
+.hero h1 img{width:100%;height:auto;animation:rise 1.1s cubic-bezier(.2,.7,.3,1) both;filter:drop-shadow(0 6px 30px rgba(0,0,0,.45))}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .sub{font-family:var(--f-cond);font-weight:600;font-size:clamp(20px,2.6vw,28px);letter-spacing:.04em;margin:22px 0 0;color:var(--ink)}
+.partners{margin-top:clamp(30px,5vw,46px);display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,36px)}
+.partners a{display:block;transition:transform .25s ease}
+.partners a:hover{transform:translateY(-3px)}
+.partners img{height:clamp(62px,9vw,86px);width:auto}
+.partners .gunaltay img{border-radius:50%;box-shadow:0 0 0 1px rgba(255,232,228,.22),0 10px 30px rgba(0,0,0,.45)}
+.partners .x{font-family:var(--f-cond);font-size:28px;color:var(--dim)}
+.cap{margin:16px auto 0;max-width:46ch;font-size:15px;color:var(--muted)}
+
+/* ---------- sections ---------- */
+section{padding-block:clamp(48px,7vw,84px)}
+.alt{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.28) 14%,rgba(0,0,0,.28) 86%,rgba(0,0,0,0))}
+.label,.prose .label{font-family:var(--f-cond);font-weight:600;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--red-hi);margin:0 0 10px}
+h2{
+  font-family:var(--f-cond);font-weight:700;font-size:clamp(32px,5vw,48px);line-height:1.05;
+  letter-spacing:.01em;text-transform:uppercase;color:#FFF5F3;margin:0 0 26px;
+}
+h2::after{content:"";display:block;width:92px;height:12px;margin-top:10px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 92 12%27%3E%3Cpath d=%27M2 9C30 1 62 1 90 6%27 fill=%27none%27 stroke=%27%23E01018%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") no-repeat}
+h3{font-family:var(--f-cond);font-weight:700;font-size:24px;letter-spacing:.02em;text-transform:uppercase;color:#FFF5F3;margin:36px 0 10px}
+.prose p{max-width:68ch;margin:0 0 16px;color:var(--muted)}
+
+/* dereceler */
+.scroll{overflow-x:auto}
+.tbl{width:100%;min-width:560px;border-collapse:collapse;font-size:16px}
+.tbl th{
+  text-align:left;font-family:var(--f-cond);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim);padding:10px 14px;border-bottom:2px solid var(--red);
+}
+.tbl td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
+.tbl tbody tr{transition:background .2s ease}
+.tbl tbody tr:hover{background:rgba(224,16,24,.08)}
+.tbl td:first-child{font-family:var(--f-cond);font-weight:700;font-size:21px;color:var(--red-hi);white-space:nowrap}
+
+/* hedef */
+.goal{
+  position:relative;overflow:hidden;color:#FFF4F2;
+  background:linear-gradient(115deg,#8E0A10 0%,#5A0306 42%,#2A0002 100%);
+  border-block:1px solid rgba(255,90,96,.35);
+  padding-block:clamp(56px,8vw,96px);
+}
+.goal .label{color:#FFC2C4}
+.goal-tx{
+  margin:0;max-width:24ch;position:relative;
+  font-family:var(--f-cond);font-weight:700;text-transform:uppercase;
+  font-size:clamp(30px,4.6vw,52px);line-height:1.08;letter-spacing:.01em;
+}
+.goal-orbit{position:absolute;right:-22%;top:50%;width:95%;height:auto;aspect-ratio:1400/400;transform:translateY(-50%) rotate(-12deg);opacity:.8;pointer-events:none;filter:drop-shadow(0 0 18px rgba(255,60,70,.7))}
+
+/* kadro */
+.captain{
+  display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);padding:20px 24px;margin:0 0 24px;
+}
+.captain span{font-family:var(--f-cond);font-weight:600;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--red-hi)}
+.captain b{font-family:var(--f-cond);font-weight:700;font-size:30px;color:#FFF5F3}
+.units{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.unit{background:var(--card);border:1px solid var(--line);padding:24px 26px;transition:border-color .25s ease,background .25s ease}
+.unit:hover{border-color:rgba(255,74,80,.45);background:rgba(255,240,236,.065)}
+.unit h3{margin:0 0 10px;padding-bottom:12px;border-bottom:2px solid var(--red);font-size:26px}
+.unit ul{list-style:none;margin:0;padding:0}
+.unit li{padding:10px 0;border-bottom:1px solid var(--line);font-size:18px;color:var(--ink)}
+.unit li:last-child{border-bottom:0}
+@media(max-width:720px){.units{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:rgba(8,1,2,.92);border-top:1px solid var(--line);color:var(--muted);padding:36px 0}
+.foot{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer b{font-family:var(--f-cond);font-weight:700;font-size:21px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+footer span{display:block;font-size:14px;opacity:.85}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer nav a{font-size:15px;text-decoration:none;color:var(--ink);border-bottom:1px solid rgba(255,232,228,.3)}
+footer nav a:hover{border-color:var(--red-hi)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero h1 img{animation:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="swooshFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E01018" stop-opacity="0"/>
+      <stop offset=".28" stop-color="#E01018" stop-opacity=".95"/>
+      <stop offset=".62" stop-color="#E01018" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#E01018" stop-opacity="0"/>
+    </linearGradient>
+    <symbol id="swoosh" viewBox="0 0 1400 400">
+      <path fill="url(#swooshFill)" fill-rule="evenodd" d="M20 200A680 170 0 1 0 1380 200A680 170 0 1 0 20 200ZM30 184A670 158 0 1 0 1370 184A670 158 0 1 0 30 184Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="sky" aria-hidden="true">
+  <svg class="orbit o1" viewBox="0 0 1400 400" preserveAspectRatio="none"><use href="#swoosh"/></svg>
+  <svg class="orbit o2" viewBox="0 0 1400 400" preserveAspectRatio="none"><use href="#swoosh"/></svg>
+  <svg class="orbit o3" viewBox="0 0 1400 400" preserveAspectRatio="none"><use href="#swoosh"/></svg>
+  <span class="trail"></span>
+</div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="Tayra Roket Takımı"><img src="tayra-logo-acik.png" alt="Tayra" width="100" height="30"></a>
+    <nav>
+      <a href="#takim">Takım</a>
+      <a href="#dereceler">Dereceler</a>
+      <a href="#irec">IREC 2027</a>
+      <a href="#kadro">Kadro</a>
+      <a class="back" href="index.html">MPGK Roket Takımı</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <svg class="hero-orbit" viewBox="0 0 1400 400" aria-hidden="true"><use href="#swoosh"/></svg>
+    <div class="wrap">
+      <p class="eyebrow">Eskişehir Osmangazi Üniversitesi</p>
+      <h1><img src="tayra-logo-acik.png" alt="Tayra Roket Takımı" width="1100" height="330"></h1>
+      <p class="sub">ESRA IREC 2027 · 10.000 ft COTS kategorisi</p>
+      <div class="partners">
+        <a href="index.html" aria-label="MPGK Roket Takımı"><img src="mpgk-logo-koyu-zemin.png" alt="MPGK Roket Takımı" width="242" height="300"></a>
+        <span class="x" aria-hidden="true">×</span>
+        <a class="gunaltay" href="https://www.instagram.com/gunaltayteam" target="_blank" rel="noopener" aria-label="Günaltay Roket Takımı"><img src="gunaltay-logo.png" alt="Günaltay Roket Takımı" width="280" height="280"></a>
+      </div>
+      <p class="cap">Tayra, MPGK Roket Takımı ile Günaltay Roket Takımı’nın iş birliğiyle çalışıyor.</p>
+    </div>
+  </div>
+
+  <section id="takim">
+    <div class="wrap prose">
+      <p class="label">Takım</p>
+      <h2>Takımımız ve yarışma birikimimiz</h2>
+      <p>Tayra Roket Takımı olarak, Eskişehir Osmangazi Üniversitesi’nin MPGK ve Günaltay roket takımlarının bilgi ve deneyimini tek çatı altında topladık. Üniversitemizi, Eskişehir’i ve Türkiye’yi uluslararası alanda temsil etmek amacıyla güçlerimizi birleştirdik. ABD’de düzenlenen IREC 2027’de yarışacağız; Eskişehir’den bu organizasyona katılan ilk ve tek takım olacağız. Başvurumuz kabul edildi ve yarışma sürecine resmen başladık.</p>
+      <p>MPGK ve Günaltay roket takımları Eskişehir Osmangazi Üniversitesi bünyesinde yıllardır roket tasarlıyor, üretiyor ve yarışıyor. Makine, elektrik-elektronik ve uçak mühendisliği başta olmak üzere farklı disiplinlerden lisans öğrencileriyiz. Roketin imalatını tamamen kendi atölye imkânlarımızla yapıyor, elektronik sistemlerimizde kendi PCB kartlarımızı kullanıyoruz.</p>
+      <p>MPGK Roket Takımı 2020’den beri roket sistemleri üzerine tasarım, üretim ve saha testleri yürütüyor. TEKNOFEST Roket Yarışması’nda 4 kez finale kaldık; en son TEKNOFEST 2026 Orta İrtifa Kategorisi’nde Türkiye 7.’si olduk ve tüm raporların toplam puanında Türkiye 1.’si olduk. Günaltay Roket Takımı 2022’den 2025’e kadar TEKNOFEST Roket Yarışması’nda yer aldı ve 2025’te Türkiye 3.’sü oldu.</p>
+      <p>Uluslararası yarışma deneyimimiz 2025’te MPGK bünyesinde kurulan GöktürkSat model uydu takımıyla başladı. Takım, American Astronautical Society (AAS) CanSat Competition’da ön tasarım incelemesi (PDR) aşamasını %99,81 puanla dünya 2.’si, Türkiye 1.’si olarak tamamlayıp dünya finallerine katılma hakkı kazandı. Tayra, bu birikimin ardından üniversitemizi uluslararası arenada temsil eden ikinci takımdır.</p>
+    </div>
+  </section>
+
+  <section id="dereceler" class="alt">
+    <div class="wrap">
+      <p class="label">Dereceler</p>
+      <h2>Başlıca derecelerimiz</h2>
+      <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>Yıl</th><th>Organizasyon</th><th>Takım</th><th>Sonuç</th></tr></thead>
+          <tbody>
+            <tr><td>2026</td><td>TEKNOFEST Roket Yarışması</td><td>MPGK</td><td>Orta İrtifa Kategorisi’nde Türkiye 7.’si; rapor puanında Türkiye 1.’si</td></tr>
+            <tr><td>2025</td><td>TEKNOFEST Roket Yarışması</td><td>Günaltay</td><td>Türkiye 3.’sü</td></tr>
+            <tr><td>2025</td><td>AAS CanSat Competition (ABD)</td><td>GöktürkSat (MPGK)</td><td>PDR aşamasında dünya 2.’si, Türkiye 1.’si; dünya finali hakkı</td></tr>
+            <tr><td>2024</td><td>TEKNOFEST Roket Yarışması</td><td>Günaltay</td><td>Türkiye 10.’su</td></tr>
+            <tr><td>2023</td><td>TEKNOFEST Roket Yarışması</td><td>Günaltay</td><td>Türkiye 7.’si</td></tr>
+            <tr><td>2023</td><td>TEKNOFEST Roket Yarışması</td><td>MPGK</td><td>Türkiye 10.’su</td></tr>
+            <tr><td>2022</td><td>TEKNOFEST Roket Yarışması</td><td>Günaltay</td><td>Türkiye 13.’sü</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="irec">
+    <div class="wrap prose">
+      <p class="label">IREC 2027</p>
+      <h2>ESRA IREC 2027 ve hedefimiz</h2>
+      <p>International Rocket Engineering Competition (IREC), dünyanın en büyük üniversiteler arası roket mühendisliği yarışmalarından biridir. Biz 10.000 ft COTS kategorisinde yarışacağız. Roketin gövdesini ve sistemlerini kendimiz tasarlıyor ve üretiyoruz. Yarışma, aşamalı tasarım incelemeleri ve teknik raporlarla ilerliyor.</p>
+    </div>
+  </section>
+
+  <section class="goal" aria-labelledby="hedef">
+    <svg class="goal-orbit" viewBox="0 0 1400 400" preserveAspectRatio="none" aria-hidden="true"><use href="#swoosh"/></svg>
+    <div class="wrap">
+      <p class="label">Hedefimiz</p>
+      <p class="goal-tx" id="hedef">Ülkemizi ESRA IREC 2027’de en iyi şekilde temsil etmek ve derece elde ederek yarışmayı gururla tamamlamak.</p>
+    </div>
+  </section>
+
+  <section id="kadro" class="alt">
+    <div class="wrap">
+      <p class="label">Kadro</p>
+      <h2>Tayra kadrosu</h2>
+      <div class="captain"><span>Takım Kaptanı</span><b>Rabia Han</b></div>
+      <div class="units">
+        <article class="unit">
+          <h3>Aviyonik Birimi</h3>
+          <ul>
+            <li>Mert Öztürk</li>
+            <li>Mustafa Cem Karadeniz</li>
+            <li>Atakan Akdoğan</li>
+            <li>Oğuzhan Aydın</li>
+          </ul>
+        </article>
+        <article class="unit">
+          <h3>Mekanik Birimi</h3>
+          <ul>
+            <li>Rabia Han</li>
+            <li>Fatih Akgün</li>
+            <li>Buğra Macuncu</li>
+            <li>Abdulsamet Çınar</li>
+            <li>Zeynep Akpınar</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b>Tayra Roket Takımı</b>
+      <span>Eskişehir Osmangazi Üniversitesi · MPGK Roket Takımı ve Günaltay Roket Takımı</span>
+    </div>
+    <nav aria-label="Alt menü">
+      <a href="index.html">MPGK Roket Takımı sitesi</a>
+      <a href="https://www.instagram.com/mpgkrokettakimi" target="_blank" rel="noopener">@mpgkrokettakimi</a>
+      <a href="https://www.instagram.com/gunaltayteam" target="_blank" rel="noopener">@gunaltayteam</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const o=[[document.querySelector(".o1"),-11,.10],[document.querySelector(".o2"),-17,-.06],[document.querySelector(".o3"),-6,-.16]];
+  let tick=false;
+  function f(){
+    const y=scrollY;
+    o.forEach(([el,r,k])=>{ if(el) el.style.transform="translateY("+(y*k).toFixed(1)+"px) rotate("+(r+y*.004).toFixed(2)+"deg)"; });
+    tick=false;
+  }
+  addEventListener("scroll",()=>{ if(!tick){ tick=true; requestAnimationFrame(f); } },{passive:true});
+  f();
+})();
+</script>
+
+</body>
+</html>

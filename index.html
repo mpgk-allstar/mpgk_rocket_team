@@ -125,7 +125,8 @@ a{color:inherit}
   .brand-tx b{font-size:13px}
   .brand-tx span{font-size:8px;letter-spacing:.16em}
   .soc{margin-left:auto}
-  .links{gap:18px}
+  .links{gap:16px}
+  .links a{letter-spacing:.08em}
   .soc{gap:7px;padding-left:0;border-left:0}
   .soc-a{width:31px;height:31px}
   .soc-a img{max-width:16px;max-height:16px}
@@ -266,6 +267,24 @@ h1 .glow{
 .dept ul.names li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-top:1px solid var(--line-soft);color:var(--star)}
 .dept ul.names li b{font-family:var(--f-disp);font-weight:600;font-size:16.5px}
 .dept ul.names li .role{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--turq);text-align:right}
+
+.soon{
+  margin-top:34px;padding:clamp(48px,8vw,84px) 20px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  border:1px solid var(--line-soft);
+  background:radial-gradient(60% 80% at 50% 40%,rgba(67,171,181,.10),transparent 70%),linear-gradient(180deg,rgba(16,27,43,.55),rgba(5,7,14,.35));
+}
+.soon-spin{width:74px;height:74px;animation:soonRot 2s linear infinite;filter:drop-shadow(0 0 10px rgba(67,171,181,.55))}
+.soon-track{fill:none;stroke:rgba(67,171,181,.12);stroke-width:3.2}
+.soon-arc{fill:none;stroke:url(#soonGrad);stroke-width:3.6;stroke-linecap:round;stroke-dasharray:1 200;stroke-dashoffset:0;animation:soonDash 1.5s ease-in-out infinite}
+@keyframes soonRot{100%{transform:rotate(360deg)}}
+@keyframes soonDash{
+  0%{stroke-dasharray:1 200;stroke-dashoffset:0}
+  50%{stroke-dasharray:96 200;stroke-dashoffset:-16}
+  100%{stroke-dasharray:96 200;stroke-dashoffset:-124}
+}
+.soon-tx{margin:22px 0 0;font-family:var(--f-mono);font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--turq)}
+.soon-sub{margin:10px 0 0;max-width:44ch;font-size:15px;color:var(--dust)}
 
 /* ---------- departments ---------- */
 .depts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);margin-top:34px}
@@ -467,6 +486,8 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;background:rgba(
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .anim .rv{opacity:1;transform:none;filter:none}
+  .soon-spin,.soon-arc{animation-duration:2s!important;animation-iteration-count:infinite!important}
+  .soon-arc{animation-duration:1.5s!important}
   .rocket-art{animation:none}
   .plume{animation:none}
 }
@@ -496,7 +517,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;background:rgba(
     <nav class="nav">
       <div class="links">
         <a href="#takim">Takım</a>
-        <a href="#ekip" hidden>Ekip</a>
+        <a href="#ekip">Ekip</a>
         <a href="#departmanlar">Birimler</a>
         <a href="sezon-2025-2026.html">2025–2026</a>
         <a href="irec-2026-2027.html">IREC 2026–2027</a>
@@ -605,14 +626,22 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;background:rgba(
     </div>
   </section>
 
-  <!-- EKİP 2026–2027 — isimler girilene kadar gizli: bu bölümdeki ve menüdeki "hidden" özniteliğini kaldır, bölüm numaralarını güncelle -->
-  <section id="ekip" class="wrap" hidden>
+  <!-- EKİP 2026–2027 — isimler girilene kadar "Yakında" gösteriliyor: .soon bloğunu sil, .depts'teki "hidden"ı kaldır -->
+  <section id="ekip" class="wrap">
     <div class="rv">
       <p class="sec-label">02 — Ekip</p>
       <h2>2026–2027 ekibi</h2>
-      <p class="lead">2026–2027 sezonunda takımda çalışan arkadaşlarımız, birimlerine göre.</p>
     </div>
-    <div class="depts">
+    <div class="soon rv" role="status">
+      <svg class="soon-spin" viewBox="0 0 50 50" aria-hidden="true">
+        <defs><linearGradient id="soonGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FE3EA"/><stop offset="1" stop-color="#43ABB5"/></linearGradient></defs>
+        <circle class="soon-track" cx="25" cy="25" r="20"/>
+        <circle class="soon-arc" cx="25" cy="25" r="20"/>
+      </svg>
+      <p class="soon-tx">Yakında</p>
+      <p class="soon-sub">Yeni sezon kadromuz kesinleştiğinde burada paylaşacağız.</p>
+    </div>
+    <div class="depts" hidden>
       <article class="dept rv">
         <span class="dept-code">MEK</span>
         <h3>Mekanik Birimi</h3>
@@ -633,7 +662,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;background:rgba(
   <!-- DEPARTMANLAR -->
   <section id="departmanlar" class="wrap">
     <div class="rv">
-      <p class="sec-label">02 — Birimler</p>
+      <p class="sec-label">03 — Birimler</p>
       <h2>Hangi birimde çalışabilirsin</h2>
       <p class="lead">Başvururken birden fazla birim seçebilirsin. Hangisinde çalışacağına <strong>tanışma görüşmesinde beraber karar veriyoruz</strong>; seçildiğin birimde temel eğitimle başlıyorsun.</p>
     </div>
@@ -722,7 +751,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;background:rgba(
   <!-- NEDEN -->
   <section id="neden" class="wrap">
     <div class="rv">
-      <p class="sec-label">03 — Neden MPGK</p>
+      <p class="sec-label">04 — Neden MPGK</p>
       <h2>Neden bu takım?</h2>
     </div>
     <div class="why-grid">
@@ -748,7 +777,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;background:rgba(
   <!-- SÜREÇ -->
   <section class="wrap">
     <div class="rv">
-      <p class="sec-label">04 — Süreç</p>
+      <p class="sec-label">05 — Süreç</p>
       <h2>Başvuru süreci</h2>
     </div>
     <div class="steps">
@@ -762,7 +791,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;background:rgba(
   <!-- BAŞVURU -->
   <section id="basvuru" class="wrap">
     <div class="rv">
-      <p class="sec-label">05 — Başvuru</p>
+      <p class="sec-label">06 — Başvuru</p>
       <h2>Başvuru formu</h2>
       <p class="lead">Formu doldurduktan sonra birim sorumlularımız seninle iletişime geçiyor. Yıldızlı alanlar zorunlu.</p>
     </div>
